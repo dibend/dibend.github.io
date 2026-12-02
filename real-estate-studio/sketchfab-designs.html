@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Explore embedded Sketchfab architecture and real-estate models, and browse downloadable designs for demos.">
+  <title>Sketchfab Real Estate Designs</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101826;--panel:#192538;--line:#32465e;--text:#ecf4ff;--muted:#aebed2;--accent:#ffad3e}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:1rem clamp(1rem,4vw,3rem);background:#121e30;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+    a{color:#ffd08c}main{width:min(1100px,94vw);margin:2rem auto}.intro{color:var(--muted);max-width:70ch}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,1.5rem);margin:1rem 0}
+    .viewer{position:relative;width:100%;aspect-ratio:16/9;min-height:320px;background:#0b111b;border-radius:10px;overflow:hidden}.viewer iframe{display:block;width:100%;height:100%;border:0}
+    .toolbar{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:1rem}.toolbar input{flex:1 1 300px;min-width:0;background:#101826;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.75rem}
+    button,.button{background:#ffad3e;color:#211609;border:0;border-radius:8px;padding:.72rem 1rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.button:hover{background:#ffc36f}
+    .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem}.links a{background:#101826;border:1px solid var(--line);border-radius:9px;padding:1rem;text-decoration:none}.links a:hover{border-color:var(--accent)}
+    .notice{font-size:.92rem;color:var(--muted)}#status{min-height:1.5em;color:#ffd08c}
+  </style>
+</head>
+<body>
+  <header><strong>🏠 Sketchfab Real Estate Designs</strong><a href="./">← Back to Real Estate Studio</a></header>
+  <main>
+    <h1>Explore real-estate 3D demos</h1>
+    <p class="intro">View the Sketchfab design linked from the studio, or load another public Sketchfab model by pasting its model URL or model ID. Use Sketchfab’s downloadable filter to find designs you can download and check each model’s license and attribution requirements before using it in a demo.</p>
+
+    <section class="panel" aria-labelledby="viewer-title">
+      <h2 id="viewer-title">High-end real estate design</h2>
+      <div class="viewer"><iframe id="model-viewer" title="Interactive Sketchfab high-end real estate 3D model" src="https://sketchfab.com/models/b34b467d2ddc46ec9617fe7cbea978a7/embed" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="toolbar">
+        <label for="model-url">Sketchfab model URL or ID</label>
+        <input id="model-url" type="text" autocomplete="url" placeholder="Paste a Sketchfab model URL or 32-character ID">
+        <button id="load-model" type="button">Load model</button>
+        <a id="source-link" class="button" href="https://sketchfab.com/3d-models/high-end-real-estate-b34b467d2ddc46ec9617fe7cbea978a7" target="_blank" rel="noopener noreferrer">Open model on Sketchfab</a>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Find downloadable designs for demos</h2>
+      <p class="notice">These open Sketchfab searches with the downloadable filter. “Downloadable” does not mean unrestricted: review the individual model’s license, permitted uses, and attribution terms.</p>
+      <div class="links">
+        <a href="https://sketchfab.com/search?features=downloadable&type=models&q=modern%20house" target="_blank" rel="noopener noreferrer">🏡 Modern houses <span aria-hidden="true">↗</span></a>
+        <a href="https://sketchfab.com/search?features=downloadable&type=models&q=house%20interior" target="_blank" rel="noopener noreferrer">🛋️ House interiors <span aria-hidden="true">↗</span></a>
+        <a href="https://sketchfab.com/search?features=downloadable&type=models&q=villa%20architecture" target="_blank" rel="noopener noreferrer">🌴 Villas and architecture <span aria-hidden="true">↗</span></a>
+        <a href="https://sketchfab.com/search?features=downloadable&type=models&q=apartment%20building" target="_blank" rel="noopener noreferrer">🏢 Apartment buildings <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const input = document.getElementById('model-url');
+    const frame = document.getElementById('model-viewer');
+    const source = document.getElementById('source-link');
+    const status = document.getElementById('status');
+    const initialId = 'b34b467d2ddc46ec9617fe7cbea978a7';
+
+    function getModelId(value) {
+      const text = value.trim();
+      if (/^[a-f0-9]{32}$/i.test(text)) return text;
+      try {
+        const url = new URL(text);
+        if (!/(^|\.)sketchfab\.com$/i.test(url.hostname)) return null;
+        const match = url.pathname.match(/(?:3d-models|models)\/[^/]*-([a-f0-9]{32})(?:\/|$)/i)
+          || url.pathname.match(/models\/([a-f0-9]{32})(?:\/|$)/i);
+        return match ? match[1] : null;
+      } catch {
+        return null;
+      }
+    }
+
+    document.getElementById('load-model').addEventListener('click', () => {
+      const id = getModelId(input.value);
+      if (!id) {
+        status.textContent = 'Enter a valid Sketchfab model URL or 32-character model ID.';
+        return;
+      }
+      frame.src = `https://sketchfab.com/models/${id}/embed`;
+      source.href = `https://sketchfab.com/3d-models/${id}`;
+      status.textContent = 'Loading Sketchfab model…';
+      frame.onload = () => { status.textContent = 'Model loaded. If it does not appear, check that the model is public and embedding is enabled.'; };
+    });
+
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') document.getElementById('load-model').click();
+    });
+    input.value = initialId;
+  </script>
+</body>
+</html>
