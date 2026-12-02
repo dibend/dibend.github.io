@@ -61,4 +61,6 @@ $('save').onclick=()=>{const data={format:'njweb-real-estate-studio-v1',preset,w
 $('reset').onclick=()=>{exitWalk();loadPreset('modern');$('orbit').click()};
 function resize(){const rect=$('view').getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe($('view'));resize();loadPreset('modern');
 let prev=performance.now();renderer.setAnimationLoop(()=>{let now=performance.now(),dt=Math.min((now-prev)/1000,.05);prev=now;if(walkMode){let forward=Number(moveKeys.has('w')||moveKeys.has('ArrowUp'))-Number(moveKeys.has('s')||moveKeys.has('ArrowDown'));let side=Number(moveKeys.has('d'))-Number(moveKeys.has('a'));walkYaw+=(Number(moveKeys.has('ArrowLeft'))-Number(moveKeys.has('ArrowRight')))*dt*1.9;const speed=5*dt;walkPos.x+=(Math.sin(walkYaw)*forward+Math.cos(walkYaw)*side)*speed;walkPos.z+=(-Math.cos(walkYaw)*forward+Math.sin(walkYaw)*side)*speed;walkPos.x=THREE.MathUtils.clamp(walkPos.x,-95,95);walkPos.z=THREE.MathUtils.clamp(walkPos.z,-95,95);camera.position.copy(walkPos);camera.rotation.order='YXZ';camera.rotation.set(walkPitch,walkYaw,0)}else orbit.update();renderer.render(scene,camera)});
-</script></body></html>
+</script>
+<iframe src="https://sketchfab.com/3d-models/high-end-real-estate-b34b467d2ddc46ec9617fe7cbea978a7 alt=3D real estate designs" />
+</body></html>
